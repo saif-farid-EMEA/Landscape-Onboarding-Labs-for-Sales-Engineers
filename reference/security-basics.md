@@ -72,6 +72,8 @@ If a package were to be altered in transit, the signature would become invalid, 
 
 **Why is a private key needed if the CA already vouches for the certificate?** The CA confirms the certificate is genuine, but the certificate itself is public: every server hands it to every visitor, so anyone can copy it. On each connection, the server must also prove it holds the matching private key, which a copycat can't do. **CA = the ID is genuine; private key = the one showing it is its real owner.**
 
+**And the private key still stays private:** the server never sends it. It uses the key to sign a fresh, random challenge from the browser and sends back only the result, which the browser checks with the public key. It's like proving you own the wax seal from section 3 by stamping a new letter in front of someone, without ever handing over the seal.
+
 **Where it appears in Landscape:**
 - The web portal, the APIs and the client-to-server traffic all use TLS.
 - In Lab 04, copying `server.pem` onto each client added your lab server's self-signed certificate to that client's trust list.
