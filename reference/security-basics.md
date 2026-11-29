@@ -100,7 +100,7 @@ When Landscape publishes a repository of software packages, it **signs** it with
 <details>
 <summary>For technical readers (you don't need this for a sales call)</summary>
 
-The pass is a JSON Web Token (JWT), signed with HMAC SHA-256 using the `secret-token` setting in Landscape's server configuration. By default this is a random 172-character value generated at installation; if a customer changes it, the docs recommend at least 64 characters, and passes made with the old value stop working. Unlike the key pairs in section 3, a single secret is enough here because the same server both creates and checks the passes. Source: official docs, *Cryptographic technology in Landscape*.
+The pass is a JSON Web Token (JWT), signed with HMAC SHA-256 using the `secret-token` setting in Landscape's server configuration. By default this is a random 172-character value generated at installation; if a customer changes it, the docs recommend at least 64 characters, and passes made with the old value stop working. Unlike the key pairs in section 3, a single secret is enough here because the same server both creates and checks the passes. Source: official docs, [*Cryptographic technology in Landscape*](https://ubuntu.com/landscape/docs/explanation/security/cryptographic-technology/).
 </details>
 
 ---
