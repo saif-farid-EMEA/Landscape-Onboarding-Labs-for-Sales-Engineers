@@ -62,11 +62,21 @@ If a package were to be altered in transit, the signature would become invalid, 
 1. **Encrypts** the traffic (encryption in transit).
 2. **Proves the server is who it claims to be**, using a certificate.
 
-A **TLS certificate** is a server's **digital ID card**. It contains the server's name and its public key, and it's **signed by a Certificate Authority (CA)** that browsers already trust, such as Let's Encrypt or a company's own internal CA.
+A **TLS certificate** is a server's **digital ID card**. It contains the server's name and its public key, and it's **signed by a Certificate Authority (CA)**: an organization that vouches for the server, such as Let's Encrypt or a company's own internal CA.
 
 **Analogy:** a passport. It's trusted because a government issued it, not because the person says who they are.
 
 A **self-signed certificate** is an ID card you printed yourself. It still encrypts the traffic, but nobody trusted vouches for it, so browsers show a warning. That's exactly what you saw in Lab 03.
+
+**Why is a CA trusted? Couldn't a hacker create their own?**
+Anyone can create a CA, hackers included. Trust doesn't come from *being* a CA. It comes from being on each device's **trust list**:
+- Every operating system and browser ships with a built-in trust list of **public CAs** (like Let's Encrypt) that have been vetted and audited. Certificates from them work everywhere.
+- A **company's own CA** isn't on that public list. It's trusted **only on the company's own devices**, because the company's IT team adds it to their trust lists. That's fine for internal systems like Landscape, which only employees' machines need to reach.
+- A hacker's home-made CA is on **nobody's** trust list, so its certificates trigger the same warning you saw in Lab 03. To get it trusted, they'd need admin access to your devices first. That's why what's on the trust list must be tightly controlled.
+
+**Analogy:** anyone can print an ID badge, but a building's security desk only accepts badges from issuers on its list. Your company badge works in your company's building because security was told to accept it; a badge printed at home works nowhere.
+
+You've done this yourself: in Lab 04, copying `server.pem` onto each client told it to trust your lab server's self-signed certificate. That's the same idea as a company adding its CA to its own machines.
 
 **Where it appears in Landscape:**
 - The web portal, the APIs and the client-to-server traffic all use TLS.
@@ -131,25 +141,31 @@ The certificate was self-signed: the traffic was encrypted, but no trusted autho
 </details>
 
 <details>
-<summary>3. In a repository-signing key pair, which key do machines receive, and why can't someone else sign packages?</summary>
+<summary>3. A colleague asks: "If anyone can create a certificate authority, why can't a hacker just make one?" What do you answer?</summary>
+
+They can make one, but nobody's devices trust it. Devices only trust CAs on their trust list: public CAs that ship with the operating system and browser, plus any CA a company's IT team deliberately adds to its own devices. A hacker would need admin access to your devices to add theirs.
+</details>
+
+<details>
+<summary>4. In a repository-signing key pair, which key do machines receive, and why can't someone else sign packages?</summary>
 
 Machines receive the public key, which can only verify. Signing needs the private key, which the customer keeps secret.
 </details>
 
 <details>
-<summary>4. Could someone "sign" a package with the public key instead? Why or why not?</summary>
+<summary>5. Could someone "sign" a package with the public key instead? Why or why not?</summary>
 
 No, not usefully. The roles only work one way: the private key signs and the public key verifies. Everyone has the public key, so anything "signed" with it would prove nothing about who made it.
 </details>
 
 <details>
-<summary>5. What would an attacker be able to do with Landscape's token-signing secret?</summary>
+<summary>6. What would an attacker be able to do with Landscape's token-signing secret?</summary>
 
 Make valid login passes (tokens) for any user, including admins, without knowing anyone's password. That's why it stays on the server and must be protected.
 </details>
 
 <details>
-<summary>6. A customer asks: "Does Landscape encrypt our data at rest?" What do you answer?</summary>
+<summary>7. A customer asks: "Does Landscape encrypt our data at rest?" What do you answer?</summary>
 
 On Landscape SaaS, yes: Canonical encrypts it with AES-128. On self-hosted, it's their choice: Landscape doesn't encrypt the database by default, and they can enable encryption with keys they own. Everything is encrypted in transit with TLS in both cases.
 </details>
