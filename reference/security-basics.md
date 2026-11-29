@@ -42,9 +42,16 @@ A **key** is a secret value used to lock (encrypt) or prove something (sign). Th
 - **A key pair:** two keys that belong together.
   - The **private key** stays secret with its owner.
   - The **public key** can be given to anyone.
-  - What one key does, only its partner can check. That lets the owner **sign** things with the private key, and anyone holding the public key can **verify** that the signature is genuine.
+  - The two keys have **fixed roles that only work in one direction**, and there are two separate uses:
 
-**Analogy:** a king's wax seal. Only the king has the seal (the private key), but everyone in the kingdom knows what the seal's mark looks like (the public key). If a letter carries the mark, people know it came from the king and that nobody opened it on the way.
+| Use | How it works | Analogy |
+|---|---|---|
+| **Signing** (proving who made something, and that nobody changed it) | The owner **signs** with the **private** key; anyone **verifies** with the **public** key. | A wax seal: only the owner can make the mark, everyone can recognize it. |
+| **Encrypting** (keeping something secret) | Anyone **locks** with the **public** key; only the owner **unlocks** with the **private** key. | A mailbox slot: anyone can drop a letter in, only the owner has the key to open it. |
+
+It never works the other way round: a "signature" made with the public key proves nothing, because everyone has that key. Landscape's repository-signing keys (section 5) only use **signing**.
+
+**The signing analogy in full:** a king's wax seal. Only the king has the seal (the private key), but everyone in the kingdom knows what its mark looks like (the public key). If a letter carries an intact mark, people know it came from the king and that nobody **altered** it on the way. Note that a signature doesn't stop anyone **reading** the letter: keeping it secret is encryption's job.
 
 ## 4. TLS, HTTPS and certificates
 
@@ -119,13 +126,19 @@ Machines receive the public key, which can only verify. Signing needs the privat
 </details>
 
 <details>
-<summary>4. What would an attacker be able to do with Landscape's token-signing secret?</summary>
+<summary>4. Could someone "sign" a package with the public key instead? Why or why not?</summary>
+
+No, not usefully. The roles only work one way: the private key signs and the public key verifies. Everyone has the public key, so anything "signed" with it would prove nothing about who made it.
+</details>
+
+<details>
+<summary>5. What would an attacker be able to do with Landscape's token-signing secret?</summary>
 
 Forge valid login tokens, pretending to be any user. That's why it stays on the server and must be protected.
 </details>
 
 <details>
-<summary>5. A customer asks: "Does Landscape encrypt our data at rest?" What do you answer?</summary>
+<summary>6. A customer asks: "Does Landscape encrypt our data at rest?" What do you answer?</summary>
 
 On Landscape SaaS, yes: Canonical encrypts it with AES-128. On self-hosted, it's their choice: Landscape doesn't encrypt the database by default, and they can enable encryption with keys they own. Everything is encrypted in transit with TLS in both cases.
 </details>
