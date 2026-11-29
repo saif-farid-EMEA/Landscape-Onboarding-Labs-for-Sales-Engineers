@@ -85,24 +85,23 @@ When Landscape publishes a repository of software packages, it **signs** it with
 
 🎤 *"Every package your machines install is checked against your signature. Nothing gets in that you didn't sign."*
 
-## 6. Your login pass, and the secret that protects it
+## 6. The login "hand stamp" and its secret ink
 
-**In one sentence:** after you log in, Landscape gives your browser a digital pass, and a secret kept on the server makes those passes impossible to forge.
+**What it is:** when you log in to Landscape, it doesn't ask for your password again on every click. Instead, it gives your browser a digital pass that proves you've already logged in. Engineers call this pass a **token**.
 
-**How it works, step by step:**
+**The analogy:** a hand stamp at a club. You show your ticket once at the door, they stamp your hand, and you can come and go all night. The stamp washes off by the next day, just as Landscape's pass expires after 24 hours.
 
-1. **You log in once** with your email and password (or your company's single sign-on).
-2. **Landscape gives your browser a pass.** It says, in effect, *"this is Alice, and she logged in at 09:00"*. Your browser shows the pass with every click, so you don't have to retype your password. Technically, the pass is called a **token** (a **JWT**, or "JSON Web Token"). The pass is valid for **24 hours**, and admins can cancel passes earlier.
-3. **Landscape stamps every pass it issues,** using a secret that only the server knows: the **token-signing secret**.
-4. **Every time the pass comes back, Landscape checks the stamp.** If someone edits a pass (say, changes "Alice" to "admin") or makes one from scratch, they can't produce a valid stamp without the secret, so Landscape rejects it.
+**The secret:** the club uses a special ink that only it has, so nobody can stamp their own hand. Landscape does the same: it makes every pass with a secret that only the server knows (the **token-signing secret**), so nobody can make a fake one. If that "ink" were stolen, anyone could make passes, so it never leaves the server.
 
-**Why one secret here, when section 3 used a key pair?** A key pair is for when **someone else** must check your signature: you keep the private key and give everyone the public key. Here, the **same server** both stamps and checks the passes. Nobody else ever needs to verify them, so a single secret is enough. It also means that anyone who got hold of that secret could make valid passes for **any** user. That's why it must never leave the server.
+**Why it matters for sovereignty:** on self-hosted Landscape, this secret is created automatically on the customer's own server when Landscape is installed. Nobody else has it, including Canonical.
 
-**Analogy:** a festival where the organizers stamp each wristband with a hologram that only their own machine can make, and their own staff check it at every gate. Fake wristbands are rejected at once. But a **stolen** real wristband still gets you in, which is why passes expire after 24 hours and can be cancelled.
+🎤 *"Your login sessions are protected by a secret that's created on your own server and never leaves it."*
 
-**Where it lives:** on self-hosted Landscape, the secret is a long random value (172 characters) that's generated automatically during installation and stored in Landscape's configuration file on the server, on the **customer's own infrastructure**. Nobody at Canonical holds it. If the customer replaces it, the docs recommend at least 64 characters. Every pass stamped with the old secret then stops working, so everyone logs in again.
+<details>
+<summary>For technical readers (you don't need this for a sales call)</summary>
 
-🎤 *"Login sessions are protected by a secret that's generated on your own server at installation and never leaves it."*
+The pass is a JSON Web Token (JWT), signed with HMAC SHA-256 using the `secret-token` setting in Landscape's server configuration. By default this is a random 172-character value generated at installation; if a customer changes it, the docs recommend at least 64 characters, and passes made with the old value stop working. Unlike the key pairs in section 3, a single secret is enough here because the same server both creates and checks the passes. Source: official docs, *Cryptographic technology in Landscape*.
+</details>
 
 ---
 
@@ -112,7 +111,7 @@ When Landscape publishes a repository of software packages, it **signs** it with
 |---|---|---|
 | TLS certificate (and its private key) | Encrypted connections; proves the server's identity | The customer's admins supply it |
 | Repository-signing GPG key | Only approved, untampered software gets installed | The customer creates and stores it |
-| Token-signing secret | Nobody can forge a login session | Generated at install, kept in the customer's server configuration |
+| Token-signing secret (the login "ink") | Nobody can fake a login pass | Generated at install, kept in the customer's server configuration |
 | Encryption-at-rest keys (optional) | Stored data, if a disk or backup is stolen | The customer, if they enable it |
 
 🎤 *"With self-hosted Landscape, every key that protects your environment is created and held inside your boundary, by your people."*

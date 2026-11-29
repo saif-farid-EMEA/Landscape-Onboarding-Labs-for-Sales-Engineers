@@ -66,7 +66,7 @@ Plain-English definitions of every term used in these labs. **(L)** = Landscape-
 | **Tag (L)** | A label on machines, used for grouping and targeting profiles. A machine can have many. |
 | **Tailoring file** | A customization of a CIS or DISA-STIG benchmark (USG). |
 | **TLS / HTTPS** | TLS encrypts network traffic and proves a server's identity with a certificate; HTTPS is web traffic over TLS (the browser padlock). |
-| **Token (JWT) / token-signing secret (L)** | After login, Landscape gives you a signed token (a JWT, valid 24 hours) so you don't re-enter your password. The server signs it with a secret only it knows, so tokens can't be forged. |
+| **Token (JWT) / token-signing secret (L)** | After you log in, Landscape gives your browser a digital pass (a token, valid 24 hours) so you don't retype your password, like a hand stamp at a club. The server makes every pass with a secret only it knows (the club's special ink), so nobody can fake one. |
 | **Ubuntu Core** | Minimal, snap-based Ubuntu for IoT and edge devices. |
 | **Ubuntu Pro** | Canonical's subscription: ESM, Livepatch, FIPS, USG, Landscape, support options. Free for 5 machines. |
 | **Ubuntu Pro for WSL** | Windows app that registers WSL hosts with Landscape and attaches Pro. |
