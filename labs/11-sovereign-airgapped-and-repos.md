@@ -20,6 +20,7 @@ By the end of this lab, you will be able to:
 | L11-10 | **Explain** snapshot mirrors, ESM mirrors, local repositories and the fully disconnected update process, including their limitations. | [PO5](../reference/learning-objectives.md#po5-specialized-environments) | Check yourself Q12 |
 | L11-11 | **Deliver** the 15-minute sovereignty demo and **answer** airgap objections honestly. | [PO5](../reference/learning-objectives.md#po5-specialized-environments), [PO6](../reference/learning-objectives.md#po6-sell) | Part L demo run-through · Check yourself Q13, Q14 |
 | L11-12 | **Estimate** mirror storage and **explain** how to reduce it. | [PO5](../reference/learning-objectives.md#po5-specialized-environments) | Check yourself Q15 |
+| L11-13 | **Explain** encryption in transit and at rest, TLS certificates, repository-signing keys, the token-signing secret and AES-128 in plain language, and **say** who holds each in a self-hosted deployment. | [PO5](../reference/learning-objectives.md#po5-specialized-environments), [PO6](../reference/learning-objectives.md#po6-sell) | Check yourself Q16 |
 
 *Supports* links to the course-level [learning outcomes](../README.md#learning-outcomes). The full mapping is in [`reference/learning-objectives.md`](../reference/learning-objectives.md).
 
@@ -49,12 +50,20 @@ This lab is deliberately the most thorough in the course. By the end you will ha
 
 ## Part A: The sovereignty vocabulary
 
+> [!IMPORTANT]
+> **Before you start: four security building blocks.** This lab talks about who holds which keys. If any of these terms are new to you, read [Security basics](../reference/security-basics.md) first (15 minutes):
+> - **Encryption in transit / at rest:** a sealed envelope in the post vs. a locked filing cabinet.
+> - **TLS certificate:** a server's digital ID card, vouched for by a trusted authority; it also encrypts the connection.
+> - **Repository-signing key:** a tamper-evident seal on software; machines refuse packages without your signature.
+> - **Token-signing secret:** the hologram on a festival wristband; it stops anyone from forging a login session.
+> - **AES-128:** the industry-standard encryption Landscape SaaS uses for stored data.
+
 Customers use these words loosely. Know the difference, and you can map each one to a concrete Landscape answer.
 
 | Term | What the customer means | Landscape answer |
 |---|---|---|
 | **Data residency** | "Our data must be stored in country X." | **Self-hosted** Landscape stores inventory, activity history, audit and compliance data in the customer's own PostgreSQL, wherever they run it: on-premises, a sovereign cloud or a specific public-cloud region. |
-| **Data sovereignty** | "Our data must be under *our* laws and *our* control, not a foreign provider's." | Self-hosted keeps the data on infrastructure the customer controls, together with the secrets that protect it: their TLS certificates, their repository signing keys and Landscape's token-signing secret. **Encryption at rest is the customer's choice:** Landscape doesn't encrypt a self-hosted database by default, but they can add it with keys they own. (Landscape SaaS encrypts data at rest with AES-128, managed by Canonical.) |
+| **Data sovereignty** | "Our data must be under *our* laws and *our* control, not a foreign provider's." | Self-hosted keeps the data on infrastructure the customer controls, together with the secrets that protect it: their TLS certificates, their repository-signing keys and Landscape's token-signing secret (all explained in [Security basics](../reference/security-basics.md)). **Encryption at rest is the customer's choice:** Landscape doesn't encrypt a self-hosted database by default, but they can add it with keys they own. (Landscape SaaS encrypts data at rest with AES-128, managed by Canonical.) |
 | **Operational sovereignty** | "We must be able to operate, even if the vendor or the Internet is unavailable." | Self-hosted Landscape runs **with no dependency on Canonical's cloud**, including fully disconnected. If they want help operating it, **Managed Landscape** is single-tenant and can be deployed **on-premises**, operated by Canonical under an SLA. |
 | **Technological sovereignty** | "We want open technology we can inspect, not a black box." | Ubuntu is open source, and Landscape Client is open source on GitHub. Customers can inspect what runs on their machines. |
 | **Supply-chain security** | "Nothing enters unless we approved it, and we can prove where it came from." | **Filtered mirrors** (an approved catalogue), **snapshots** (the archive frozen at a date), **publications signed with the customer's own GPG key**, and **repository profiles** that point machines only at approved sources. |
@@ -1012,6 +1021,12 @@ Yes. Publications are signed with the customer's own private GPG key, and machin
 About 625 GB (docs estimate, April 2026); production guidance is 2 TB or more for mirroring, and a filesystem target of a re-signed mirror needs roughly double. Reduce it by using filtered mirrors, skipping the `restricted` component, or mirroring only the architectures you need.
 </details>
 
+<details>
+<summary>16. A sovereignty customer asks: "With self-hosted Landscape, which keys and secrets protect our environment, and who holds them?" Answer in plain language. <em>(L11-13)</em></summary>
+
+The **TLS certificate** (the server's ID card, which also encrypts connections) is supplied by their admins. The **repository-signing key** (the tamper-evident seal on approved software) is created and kept by them. The **token-signing secret** (which stops anyone forging a login session) is generated at install and stays in their server's configuration. **Encryption at rest** is their choice, with keys they own; Landscape doesn't enable it by default on self-hosted. Everything is encrypted in transit with TLS. (For comparison, Landscape SaaS encrypts stored data with AES-128, managed by Canonical.)
+</details>
+
 ## 📚 Read more
 
 - Official docs → *Explanation > Repository mirroring* (mirrors, filtered and signature-preserving mirrors, local repositories, publications, targets, repository profiles, GPG keys)
@@ -1020,7 +1035,7 @@ About 625 GB (docs estimate, April 2026); production guidance is 2 TB or more fo
 - Official docs → *How to install Landscape in an airgapped or offline environment* (server, snaps, client, invitations without email, USN database)
 - Official docs → *How to manage repositories in an airgapped or offline environment* and *How to create tiered repository mirrors*
 - Official docs → *About self-hosted Landscape → Network access* · *How to harden your Landscape deployment → Secure your GPG keys*
-- Official docs → *Data handling* and *Cryptographic technology in Landscape*
+- [Security basics](../reference/security-basics.md) (plain-English primer) · Official docs → *Data handling* and *Cryptographic technology in Landscape*
 - Enterprise Store (snaps in restricted networks): <https://documentation.ubuntu.com/enterprise-store/main/>
 - Ubuntu snapshot service: <https://snapshot.ubuntu.com/>
 - ufw documentation: <https://documentation.ubuntu.com/server/how-to/security/firewalls/>

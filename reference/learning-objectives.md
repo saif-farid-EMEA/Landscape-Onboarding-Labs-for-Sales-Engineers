@@ -10,8 +10,8 @@ This page shows, for every course-level **learning outcome**, which lab objectiv
 | PO2 | **Positioning** | Explain what Landscape is, how it works, its three editions and how it's licensed through Ubuntu Pro, and recommend an edition from a customer's requirements. | 12 |
 | PO3 | **Build** | Deploy a self-hosted Landscape demo environment and enroll machines with both manual and automated registration. | 12 |
 | PO4 | **Demonstrate core capabilities** | Demonstrate inventory and search, security patching and Livepatch, remote scripts, package and profile policy, CIS/DISA-STIG compliance and RBAC in the web portal, and explain the value of each. | 35 |
-| PO5 | **Specialized environments** | Explain sovereign and airgapped architectures, repository mirroring, and how Landscape covers desktops, WSL, IoT devices and AI hardware. | 16 |
-| PO6 | **Sell** | Run discovery, deliver a tailored 20-minute demo, recover from demo failures and handle common objections accurately. | 18 |
+| PO5 | **Specialized environments** | Explain sovereign and airgapped architectures, repository mirroring, and how Landscape covers desktops, WSL, IoT devices and AI hardware. | 17 |
+| PO6 | **Sell** | Run discovery, deliver a tailored 20-minute demo, recover from demo failures and handle common objections accurately. | 19 |
 | PO7 | **Self-sufficiency** | Find answers in the official documentation, troubleshoot common problems and keep a demo environment healthy. | 7 |
 
 ## Outcome → lab objectives
@@ -124,6 +124,7 @@ This page shows, for every course-level **learning outcome**, which lab objectiv
 | **L11-10** **Explain** snapshot mirrors, ESM mirrors, local repositories and the fully disconnected update process, including their limitations. | [Lab 11: Sovereign, airgapped and repository mirroring ⭐ flagship lab](../labs/11-sovereign-airgapped-and-repos.md) | Check yourself Q12 |
 | **L11-11** **Deliver** the 15-minute sovereignty demo and **answer** airgap objections honestly. | [Lab 11: Sovereign, airgapped and repository mirroring ⭐ flagship lab](../labs/11-sovereign-airgapped-and-repos.md) | Part L demo run-through · Check yourself Q13, Q14 |
 | **L11-12** **Estimate** mirror storage and **explain** how to reduce it. | [Lab 11: Sovereign, airgapped and repository mirroring ⭐ flagship lab](../labs/11-sovereign-airgapped-and-repos.md) | Check yourself Q15 |
+| **L11-13** **Explain** encryption in transit and at rest, TLS certificates, repository-signing keys, the token-signing secret and AES-128 in plain language, and **say** who holds each in a self-hosted deployment. | [Lab 11: Sovereign, airgapped and repository mirroring ⭐ flagship lab](../labs/11-sovereign-airgapped-and-repos.md) | Check yourself Q16 |
 | **L12-2** **Explain** desktop features: FDE recovery keys, Sanitize and autoinstall provisioning. | [Lab 12: Beyond servers. Desktops, WSL, IoT and AI hardware](../labs/12-beyond-servers-wsl-iot-ai.md) | Check yourself Q3 |
 | **L12-3** **Explain** how Landscape manages Windows machines running WSL, including WSL profiles. | [Lab 12: Beyond servers. Desktops, WSL, IoT and AI hardware](../labs/12-beyond-servers-wsl-iot-ai.md) | Check yourself Q1, Q6 |
 | **L12-4** **Explain** how Landscape manages Ubuntu Core and IoT devices. | [Lab 12: Beyond servers. Desktops, WSL, IoT and AI hardware](../labs/12-beyond-servers-wsl-iot-ai.md) | Check yourself Q2 |
@@ -144,6 +145,7 @@ This page shows, for every course-level **learning outcome**, which lab objectiv
 | **L11-1** **Distinguish** data residency, data sovereignty, operational sovereignty, supply-chain security and Sovereign AI, and **map** each to a Landscape capability and edition. | [Lab 11: Sovereign, airgapped and repository mirroring ⭐ flagship lab](../labs/11-sovereign-airgapped-and-repos.md) | Check yourself Q1, Q2 |
 | **L11-2** **Qualify** a sovereign or airgapped opportunity with targeted discovery questions, and **recognize** when to bring in professional services. | [Lab 11: Sovereign, airgapped and repository mirroring ⭐ flagship lab](../labs/11-sovereign-airgapped-and-repos.md) | Check yourself Q3 |
 | **L11-11** **Deliver** the 15-minute sovereignty demo and **answer** airgap objections honestly. | [Lab 11: Sovereign, airgapped and repository mirroring ⭐ flagship lab](../labs/11-sovereign-airgapped-and-repos.md) | Part L demo run-through · Check yourself Q13, Q14 |
+| **L11-13** **Explain** encryption in transit and at rest, TLS certificates, repository-signing keys, the token-signing secret and AES-128 in plain language, and **say** who holds each in a self-hosted deployment. | [Lab 11: Sovereign, airgapped and repository mirroring ⭐ flagship lab](../labs/11-sovereign-airgapped-and-repos.md) | Check yourself Q16 |
 | **L12-5** **Position** Landscape for AI hardware such as NVIDIA DGX Spark, and **state** what stays with NVIDIA tooling. | [Lab 12: Beyond servers. Desktops, WSL, IoT and AI hardware](../labs/12-beyond-servers-wsl-iot-ai.md) | Check yourself Q4 |
 | **L13-1** **Run** discovery and **choose** the demo storyline that fits the customer's answers. | [Lab 13: Your first demo](../labs/13-your-first-demo.md) | Check yourself Q1 |
 | **L13-2** **Deliver** the 20-minute security-led demo in under 20 minutes, without notes. | [Lab 13: Your first demo](../labs/13-your-first-demo.md) | Practice exercise and rubric |

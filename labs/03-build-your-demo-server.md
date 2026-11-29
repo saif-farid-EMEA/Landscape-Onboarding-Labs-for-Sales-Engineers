@@ -269,6 +269,9 @@ exit
 
 🎤 **Say it on the call** (if a customer sees the warning on your screen): *"That's just my lab's self-signed certificate. In production you'd use your own CA or Let's Encrypt. The Quickstart guide does it with Certbot in one command."*
 
+🧠 **Security moment: what just happened?**
+The padlock and `https://` mean the connection uses **TLS**, which does two jobs: it **encrypts** traffic between your browser and the server, and it **proves the server's identity** with a **certificate**, the server's digital ID card. A certificate is normally signed by a **Certificate Authority** your browser already trusts (like a passport issued by a government). Quickstart made a **self-signed** certificate, an ID card it printed for itself. The traffic is still encrypted, but nobody trusted vouches for the server, hence the warning. You'll need these ideas again in Labs 04 and 11. The full plain-English explanation is in [Security basics](../reference/security-basics.md).
+
 5. **Web portal vs. legacy portal.** Landscape 26.10 opens the modern **web portal** by default, with a left **sidebar** (Overview, Instances, Activities, Scripts, Profiles, Org. settings...). These labs always use the modern portal. If you ever land in the older-looking **legacy portal** (for example on a 26.04 LTS server, where it's still the default), look for the link to the new web portal in the header.
 
 6. **Set the system email address.** Go to **Settings** (in the legacy portal: **Settings** in the header) and check the **System email address**, for example `noreply@example.com`. Landscape uses it as the sender address for invitations and alerts.

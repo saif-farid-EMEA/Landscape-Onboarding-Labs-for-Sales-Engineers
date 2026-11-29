@@ -1,0 +1,138 @@
+# Security basics: encryption, certificates, keys and tokens
+
+Security and sovereignty conversations use a handful of words that nobody explains to new joiners. This page explains them in plain language, using everyday analogies, and says exactly how Landscape uses each one. Read it before [Lab 11](../labs/11-sovereign-airgapped-and-repos.md). You first meet certificates in [Lab 03](../labs/03-build-your-demo-server.md#step-8-create-the-first-administrator-web-browser).
+
+> [!TIP]
+> You don't need to understand the mathematics. You need to know **what each thing protects**, **who holds it** and **what to say about it**. For deep questions from a customer's cryptography team, send them the official docs: *Cryptographic technology in Landscape* and *Data handling*.
+
+---
+
+## 1. Encryption: "in transit" and "at rest"
+
+**Encryption** scrambles data so that only someone with the right **key** can read it. Without the key, it's gibberish.
+
+| | Meaning | Analogy |
+|---|---|---|
+| **In transit** | Data is encrypted while it travels over a network. | A sealed envelope in the post: the postal workers move it, but they can't read it. |
+| **At rest** | Data is encrypted while it's stored, on a disk or in a database. | A locked filing cabinet: someone who steals the cabinet still can't read the files without the key. |
+
+**How Landscape handles it** (from the docs' *Data handling* page):
+
+| | Landscape SaaS | Self-hosted Landscape |
+|---|---|---|
+| **In transit** | Encrypted with HTTPS (TLS) | Encrypted with HTTPS (TLS) by default |
+| **At rest** | Encrypted by Canonical with **AES-128** | **The customer's choice.** Landscape doesn't encrypt the database by default; the customer can add encryption with keys they own. |
+
+## 2. AES-128
+
+**AES** (Advanced Encryption Standard) is the most widely used encryption method in the world. Governments, banks and your phone all use it. **128** is the length of the key in bits: the longer the key, the more combinations an attacker would have to try. AES-128 is a strong, standard choice; AES-256 uses a longer key.
+
+**Where it appears in Landscape:** Landscape SaaS encrypts stored data with AES-128.
+
+🎤 *"In SaaS, your data is encrypted at rest with AES, the industry standard. If you self-host, you decide how it's encrypted at rest, and you hold those keys."*
+
+> [!CAUTION]
+> Don't debate key lengths with a customer's security architects. If they ask, say *"let me send you our cryptography documentation"*, and do.
+
+## 3. Keys, and key pairs
+
+A **key** is a secret value used to lock (encrypt) or prove something (sign). There are two families:
+
+- **A shared secret:** the same secret is used to lock and unlock, like a house key. Anyone who has a copy can get in, so it must be kept secret.
+- **A key pair:** two keys that belong together.
+  - The **private key** stays secret with its owner.
+  - The **public key** can be given to anyone.
+  - What one key does, only its partner can check. That lets the owner **sign** things with the private key, and anyone holding the public key can **verify** that the signature is genuine.
+
+**Analogy:** a king's wax seal. Only the king has the seal (the private key), but everyone in the kingdom knows what the seal's mark looks like (the public key). If a letter carries the mark, people know it came from the king and that nobody opened it on the way.
+
+## 4. TLS, HTTPS and certificates
+
+**TLS** (Transport Layer Security) is the technology behind the **padlock** in your browser's address bar. **HTTPS** is simply web traffic (HTTP) protected by TLS. TLS does two jobs:
+1. **Encrypts** the traffic (encryption in transit).
+2. **Proves the server is who it claims to be**, using a certificate.
+
+A **TLS certificate** is a server's **digital ID card**. It contains the server's name and its public key, and it's **signed by a Certificate Authority (CA)** that browsers already trust, such as Let's Encrypt or a company's own internal CA.
+
+**Analogy:** a passport. It's trusted because a government issued it, not because the person says who they are.
+
+A **self-signed certificate** is an ID card you printed yourself. It still encrypts the traffic, but nobody trusted vouches for it, so browsers show a warning. That's exactly what you saw in Lab 03.
+
+**Where it appears in Landscape:**
+- The web portal, the APIs and the client-to-server traffic all use TLS.
+- In your lab, Quickstart created a **self-signed** certificate. That's why the browser warned you, and why in Lab 04 you told each client to trust the server's certificate (`server.pem`).
+- In production, the customer installs a certificate from **their own CA** or **Let's Encrypt**, so there's no warning. **The customer's admins supply it.**
+
+🎤 *"That warning is just my lab's self-signed certificate. In production you'd use your own certificate authority, so it's your organization vouching for the server, nobody else."*
+
+## 5. Repository-signing keys (GPG keys)
+
+When Landscape publishes a repository of software packages, it **signs** it with a **GPG private key**. GPG is a widely used tool for signing and encryption. Machines receive the matching **public key** (through a repository profile) and check the signature before installing anything. If a package was tampered with, or came from somewhere else, the check fails and the machine refuses it.
+
+**Analogy:** the tamper-evident seal on a medicine bottle. If the seal is broken or missing, you don't take the medicine.
+
+**Where it appears in Landscape:** repository mirroring (Lab 11, Parts H–J). On self-hosted Landscape, **the customer creates and holds the private key**. The docs advise using a **dedicated, new key**, storing it securely, and replacing it if it's ever compromised.
+
+🎤 *"Every package your machines install is checked against your signature. Nothing gets in that you didn't sign."*
+
+## 6. Landscape's token-signing secret (JWT secret)
+
+When you log in to Landscape, it gives your browser a **token**: a small digital pass (technically a **JWT**, "JSON Web Token") that says "this is Alice, and she has logged in". The browser shows the pass with every request, so you don't have to type your password each time. Tokens **expire after 24 hours** and can be invalidated earlier.
+
+To stop anyone from forging a pass, Landscape **signs** each token with a **secret** that only the server knows: the token-signing secret (the `secret-token` setting). It's a shared secret, not a key pair, so it must never leave the server.
+
+**Analogy:** a festival wristband with a special hologram. Anyone can see the wristband, but only the organizers can produce the hologram, so fakes are spotted immediately.
+
+**Where it appears in Landscape:** on self-hosted Landscape, a long random secret (172 characters) is generated at installation and stored in the server's configuration file, on the customer's own infrastructure. If a customer changes it, the docs recommend at least 64 characters.
+
+---
+
+## Who holds what? (the sovereignty answer)
+
+| Secret | What it protects | Self-hosted: who holds it? |
+|---|---|---|
+| TLS certificate (and its private key) | Encrypted connections; proves the server's identity | The customer's admins supply it |
+| Repository-signing GPG key | Only approved, untampered software gets installed | The customer creates and stores it |
+| Token-signing secret | Nobody can forge a login session | Generated at install, kept in the customer's server configuration |
+| Encryption-at-rest keys (optional) | Stored data, if a disk or backup is stolen | The customer, if they enable it |
+
+🎤 *"With self-hosted Landscape, every key that protects your environment is created and held inside your boundary, by your people."*
+
+## ❓ Check yourself
+
+<details>
+<summary>1. What's the difference between encryption in transit and at rest?</summary>
+
+In transit protects data while it travels over the network (like a sealed envelope); at rest protects stored data (like a locked filing cabinet).
+</details>
+
+<details>
+<summary>2. Why did your browser warn you in Lab 03, even though the connection was encrypted?</summary>
+
+The certificate was self-signed: the traffic was encrypted, but no trusted authority vouched for the server's identity.
+</details>
+
+<details>
+<summary>3. In a repository-signing key pair, which key do machines receive, and why can't someone else sign packages?</summary>
+
+Machines receive the public key, which can only verify. Signing needs the private key, which the customer keeps secret.
+</details>
+
+<details>
+<summary>4. What would an attacker be able to do with Landscape's token-signing secret?</summary>
+
+Forge valid login tokens, pretending to be any user. That's why it stays on the server and must be protected.
+</details>
+
+<details>
+<summary>5. A customer asks: "Does Landscape encrypt our data at rest?" What do you answer?</summary>
+
+On Landscape SaaS, yes: Canonical encrypts it with AES-128. On self-hosted, it's their choice: Landscape doesn't encrypt the database by default, and they can enable encryption with keys they own. Everything is encrypted in transit with TLS in both cases.
+</details>
+
+## 📚 Read more
+
+- Official docs → *Cryptographic technology in Landscape* (TLS, JWTs, password hashing, GPG, recommended settings)
+- Official docs → *Data handling* (in transit and at rest, SaaS vs. self-hosted)
+- Official docs → *Explanation > GPG keys* and *How to harden your Landscape deployment → Secure your GPG keys*
+- Let's Encrypt (free, trusted certificates): <https://letsencrypt.org/how-it-works/>

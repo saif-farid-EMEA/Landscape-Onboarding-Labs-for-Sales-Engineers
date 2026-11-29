@@ -6,7 +6,9 @@ Plain-English definitions of every term used in these labs. **(L)** = Landscape-
 |---|---|
 | **Access group (L)** | A container of machines (and profiles and scripts) used to delegate admin rights. Every machine is in exactly one. Groups form a tree under `global`. |
 | **Activity (L)** | A tracked unit of work (install a package, run a script, reboot…). States include Queued, Scheduled, Waiting, Blocked, In progress, Succeeded, Failed and Canceled. Records who requested what, when, and the result. |
+| **AES-128** | The industry-standard encryption method (Advanced Encryption Standard) with a 128-bit key. Landscape SaaS uses it to encrypt stored data. |
 | **Airgap / airgapped** | A network with no connection (or only a tightly controlled one) to the Internet. *Restricted* airgaps have a controlled path out; *fully disconnected* ones have none. |
+| **Certificate (TLS)** | A server's digital ID card: its name and public key, signed by a **Certificate Authority (CA)** that browsers trust. A **self-signed** certificate isn't vouched for by anyone, so browsers warn. See [Security basics](security-basics.md). |
 | **Checksum (SHA-256)** | A fingerprint of a file. If one byte changes, the fingerprint changes. Used to verify files carried into an airgap. |
 | **Data residency / data sovereignty** | Residency: data must be *stored* in a given place. Sovereignty: data must stay under a given jurisdiction's laws and the owner's control. |
 | **Alert (L)** | A notification that something needs attention (security upgrades, reboot needed, machine offline…). Clears itself when the cause is fixed. |
@@ -20,12 +22,13 @@ Plain-English definitions of every term used in these labs. **(L)** = Landscape-
 | **Debarchive (L)** | The `landscape-debarchive` service behind repository mirroring in 26.04 LTS and later. |
 | **DGX Spark** | NVIDIA's compact AI computer running DGX OS (Ubuntu-based). NVIDIA recommends Landscape to manage it. |
 | **DISA-STIG** | Security Technical Implementation Guides from the US Defense Information Systems Agency. |
+| **Encryption (in transit / at rest)** | Scrambling data so only the key holder can read it. *In transit* = while it travels over the network; *at rest* = while it's stored. |
 | **ESM** | Expanded Security Maintenance (Ubuntu Pro). **ESM Infra** covers *main* beyond standard support; **ESM Apps** covers *universe*. Up to 10 years in total. |
 | **Filtered mirror (L)** | A mirror that keeps only packages matching a filter expression, e.g. `Name (= hello) \| Name (= sl)`: an approved catalogue. |
 | **FDE** | Full Disk Encryption. Landscape (26.04+) can manage FDE recovery keys. |
 | **FIPS** | US government cryptography standard. Ubuntu Pro provides FIPS-validated packages. |
 | **HA** | High availability: no single point of failure (multiple Landscape servers behind HAProxy, usually deployed with Juju). |
-| **GPG key pair** | A private key that signs and a public key that verifies. Landscape signs published repositories with the customer's private key; clients verify with the public key. |
+| **GPG key pair** | A private key that signs and a public key that verifies (like a wax seal and the known shape of its mark). Landscape signs published repositories with the customer's private key; clients verify with the public key. See [Security basics](security-basics.md). |
 | **Hold** | Pinning a package or snap at its current version so automatic upgrades skip it. |
 | **Juju / charm** | Canonical's application orchestration tool, and its packaged operators ("charms"). Used for HA Landscape deployments. |
 | **Kernel** | The core of the operating system. Kernel updates normally need a reboot. |
@@ -62,6 +65,8 @@ Plain-English definitions of every term used in these labs. **(L)** = Landscape-
 | **Standalone (L)** | The account name on a self-hosted Landscape server. |
 | **Tag (L)** | A label on machines, used for grouping and targeting profiles. A machine can have many. |
 | **Tailoring file** | A customization of a CIS or DISA-STIG benchmark (USG). |
+| **TLS / HTTPS** | TLS encrypts network traffic and proves a server's identity with a certificate; HTTPS is web traffic over TLS (the browser padlock). |
+| **Token (JWT) / token-signing secret (L)** | After login, Landscape gives you a signed token (a JWT, valid 24 hours) so you don't re-enter your password. The server signs it with a secret only it knows, so tokens can't be forged. |
 | **Ubuntu Core** | Minimal, snap-based Ubuntu for IoT and edge devices. |
 | **Ubuntu Pro** | Canonical's subscription: ESM, Livepatch, FIPS, USG, Landscape, support options. Free for 5 machines. |
 | **Ubuntu Pro for WSL** | Windows app that registers WSL hosts with Landscape and attaches Pro. |
