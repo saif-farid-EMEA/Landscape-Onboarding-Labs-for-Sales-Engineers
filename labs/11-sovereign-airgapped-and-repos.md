@@ -41,7 +41,7 @@ Supply-chain incidents, such as the 2024 **xz-utils backdoor (CVE-2024-3094)**, 
 This lab is deliberately the most thorough in the course. By the end you will have **built a real airgapped machine**, managed it, and fed it **only the software you approved, signed with your own key**. You'll also be able to design and pitch the architecture for a customer.
 
 > [!IMPORTANT]
-> **Honesty builds trust in these deals.** Airgapped and sovereign customers are usually technical and sceptical, and they've been burned by "it works offline" claims before. This lab teaches the limitations alongside the strengths (Part M). Say them out loud, early. It's what makes you credible.
+> **Honesty builds trust in these deals.** Airgapped and sovereign customers are usually technical and sceptical, and they've been burned by "it works offline" claims before. This lab teaches the limitations alongside the strengths (Part M). That will give you confidence, to handle objections.
 
 ---
 
