@@ -107,7 +107,9 @@ When Landscape publishes a repository of software packages, it **signs** it with
 
 **The analogy:** a hand stamp at a club. You show your ticket once at the door, they stamp your hand, and you can come and go all night. The stamp washes off by the next day, just as Landscape's pass expires after 24 hours.
 
-**The secret:** the club uses a special ink that only it has, so nobody can stamp their own hand. Landscape does the same: it makes every pass with a secret that only the server knows (the **token-signing secret**), so nobody can make a fake one. If that "ink" were stolen, anyone could make passes, so it never leaves the server.
+**The secret:** the club uses a special ink that only it has, so nobody can stamp their own hand. Landscape does the same: it makes every pass with a secret that only the server knows, so nobody can make a fake one. If that "ink" were stolen, anyone could make passes, so it never leaves the server.
+
+**Its name:** in the docs, and when engineers talk about it, this secret is called the **token-signing secret**. Broken down: *token* = the pass, *signing* = stamping it. Don't confuse it with the key pairs in section 3: this is **one** secret, not a private and public pair, because the same server both stamps the passes and checks them. On a sales call, *"the secret that protects login sessions"* is clearer.
 
 **Why it matters for sovereignty:** on self-hosted Landscape, this secret is created automatically on the customer's own server when Landscape is installed. Nobody else has it, including Canonical.
 
