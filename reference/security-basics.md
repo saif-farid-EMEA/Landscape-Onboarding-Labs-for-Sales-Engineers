@@ -109,7 +109,7 @@ When Landscape publishes a repository of software packages, it **signs** it with
 
 **The secret:** the club uses a special ink that only it has, so nobody can stamp their own hand. Landscape does the same: it makes every pass with a secret that only the server knows, so nobody can make a fake one. If that "ink" were stolen, anyone could make passes, so it never leaves the server.
 
-**Its name:** in the docs, and when engineers talk about it, this secret is called the **token-signing secret**. Broken down: *token* = the pass, *signing* = stamping it. Don't confuse it with the key pairs in section 3: this is **one** secret, not a private and public pair, because the same server both stamps the passes and checks them. On a sales call, *"the secret that protects login sessions"* is clearer.
+**Its name:** engineers call it the **token-signing secret**, because it's used to *sign* (stamp) *tokens* (passes). Unlike the key pairs in section 3, it's a single secret: the server both stamps the passes and checks them, so nobody else needs a key.
 
 **Why it matters for sovereignty:** on self-hosted Landscape, this secret is created automatically on the customer's own server when Landscape is installed. Nobody else has it, including Canonical.
 
@@ -118,7 +118,7 @@ When Landscape publishes a repository of software packages, it **signs** it with
 <details>
 <summary>For technical readers (you don't need this for a sales call)</summary>
 
-The pass is a JSON Web Token (JWT), signed with HMAC SHA-256 using the `secret-token` setting in Landscape's server configuration. By default this is a random 172-character value generated at installation; if a customer changes it, the docs recommend at least 64 characters, and passes made with the old value stop working. Unlike the key pairs in section 3, a single secret is enough here because the same server both creates and checks the passes. Source: official docs, [*Cryptographic technology in Landscape*](https://ubuntu.com/landscape/docs/explanation/security/cryptographic-technology/).
+The pass is a JSON Web Token (JWT), signed with HMAC SHA-256 using the token-signing secret. The secret is stored in the server's main configuration file, `/etc/landscape/service.conf` (the same file you read in Lab 03), as the `secret_token` setting (spelled `secret-token` before 26.04 LTS). By default this is a random 172-character value generated at installation; if a customer changes it, the docs recommend at least 64 characters, and passes made with the old value stop working. Unlike the key pairs in section 3, a single secret is enough here because the same server both creates and checks the passes. Source: official docs, [*Cryptographic technology in Landscape*](https://ubuntu.com/landscape/docs/explanation/security/cryptographic-technology/).
 </details>
 
 ---
