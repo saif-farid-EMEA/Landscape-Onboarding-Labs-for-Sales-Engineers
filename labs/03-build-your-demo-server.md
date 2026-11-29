@@ -267,7 +267,7 @@ exit
 3. Fill in the form to create the **first administrator** (your name, email and a password you'll remember).
 4. Landscape creates your account. On self-hosted Landscape, the **account name is `standalone`**. Write that down: clients need it to register.
 
-🎤 **Say it on the call** (if a customer sees the warning on your screen): *"That's just my lab's self-signed certificate. In production you'd use your own CA or Let's Encrypt. The Quickstart guide does it with Certbot in one command."*
+🎤 **Say it on the call** (if a customer sees the warning on your screen): *"Don't worry about that warning. My lab server issued its own certificate, so your browser has no trusted authority vouching for it, but the connection is still encrypted. In production, you'd install a certificate your browsers already trust, either from your company's own certificate authority or from a free public one like Let's Encrypt, and the warning goes away. The Quickstart guide even sets up Let's Encrypt with a single command."*
 
 🧠 **Security moment: what just happened?**
 The padlock and `https://` mean the connection uses **TLS**, which does two jobs: it **encrypts** traffic between your browser and the server, and it **proves the server's identity** with a **certificate**, the server's digital ID card. A certificate is normally signed by a **Certificate Authority** your browser already trusts (like a passport issued by a government). Quickstart made a **self-signed** certificate, an ID card it printed for itself. The traffic is still encrypted, but nobody trusted vouches for the server, hence the warning. You'll need these ideas again in Labs 04 and 11. The full plain-English explanation is in [Security basics](../reference/security-basics.md).

@@ -73,7 +73,7 @@ A **self-signed certificate** is an ID card you printed yourself. It still encry
 - In your lab, Quickstart created a **self-signed** certificate. That's why the browser warned you, and why in Lab 04 you told each client to trust the server's certificate (`server.pem`).
 - In production, the customer installs a certificate from **their own CA** or **Let's Encrypt**, so there's no warning. **The customer's admins supply it.**
 
-🎤 *"That warning is just my lab's self-signed certificate. In production you'd use your own certificate authority, so it's your organization vouching for the server, nobody else."*
+🎤 *"Don't worry about that warning. My lab server issued its own certificate, so your browser has no trusted authority vouching for it, but the connection is still encrypted. In production, you'd install a certificate your browsers already trust, either from your company's own certificate authority or from a free public one like Let's Encrypt, and the warning goes away."*
 
 ## 5. Repository-signing keys (GPG keys)
 
