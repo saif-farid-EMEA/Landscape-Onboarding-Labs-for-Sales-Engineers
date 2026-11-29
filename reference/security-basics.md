@@ -58,42 +58,29 @@ If a package were to be altered in transit, the signature would become invalid, 
 
 ## 4. TLS, HTTPS and certificates
 
-**TLS** (Transport Layer Security) is the technology behind the **padlock** in your browser's address bar. **HTTPS** is simply web traffic (HTTP) protected by TLS. TLS does two jobs:
-1. **Encrypts** the traffic (encryption in transit).
-2. **Proves the server is who it claims to be**, using a certificate.
+**In one sentence:** **TLS** is what puts the padlock in your browser's address bar. It **encrypts** the connection, and it **proves you're talking to the real server**. (**HTTPS** is just web traffic protected by TLS.)
 
-A **TLS certificate** is a server's **digital ID card**. It contains the server's name and its public key, and it's **signed by a Certificate Authority (CA)**: an organization that vouches for the server, such as Let's Encrypt or a company's own internal CA.
+**One analogy for the whole section: a passport.**
 
-**Analogy:** a passport. It's trusted because a government issued it, not because the person says who they are.
-
-**The certificate's private key.** A certificate always comes with a **key pair** (section 3):
-- The **public key** is printed inside the certificate, which anyone can see and copy.
-- The matching **private key** stays secret on the server. On every connection, the server uses it to prove that the certificate really belongs to it.
-
-The private key doesn't create a CA-issued certificate: the **CA signs the certificate with the CA's own key**. It's the server's proof of ownership. Think of a passport: anyone can photocopy it, but only you have the face that matches the photo. If the private key leaked, an attacker could impersonate the server, so it must be protected like a password.
-
-A **self-signed certificate** is an ID card you printed yourself: it's signed with the server's **own** private key instead of a CA's. It still encrypts the traffic, but nobody trusted vouches for it, so browsers show a warning. That's exactly what you saw in Lab 03.
-
-**Why is a CA trusted? Couldn't a hacker create their own?**
-Anyone can create a CA, hackers included. Trust doesn't come from *being* a CA. It comes from being on each device's **trust list**:
-- Every operating system and browser ships with a built-in trust list of **public CAs** (like Let's Encrypt) that have been vetted and audited. Certificates from them work everywhere.
-- A **company's own CA** isn't on that public list. It's trusted **only on the company's own devices**, because the company's IT team adds it to their trust lists. That's fine for internal systems like Landscape, which only employees' machines need to reach.
-- A hacker's home-made CA is on **nobody's** trust list, so its certificates trigger the same warning you saw in Lab 03. To get it trusted, they'd need admin access to your devices first. That's why what's on the trust list must be tightly controlled.
-
-**Analogy:** anyone can print an ID badge, but a building's security desk only accepts badges from issuers on its list. Your company badge works in your company's building because security was told to accept it; a badge printed at home works nowhere.
-
-You've done this yourself: in Lab 04, copying `server.pem` onto each client told it to trust your lab server's self-signed certificate. That's the same idea as a company adding its CA to its own machines.
+| A passport… | A TLS certificate… |
+|---|---|
+| shows your name and photo. | shows the server's name and its **public key**. |
+| is trusted because a government issued it. | is trusted because a **Certificate Authority (CA)** signed it: a public one like Let's Encrypt, or a company's own CA. |
+| can be photocopied by anyone, but only you have the face that matches the photo. | can be copied by anyone, but only the real server has the matching **private key**. That's why the private key must never leave the server. |
+| is refused if you printed it at home. | is not trusted if it's **self-signed** (the server signed it itself), so browsers show a warning. That's what you saw in Lab 03. |
+| is only accepted from countries on border control's list. | is only trusted if its CA is on the device's **trust list**: public CAs come built in, and a company can add its own CA to its own devices. A hacker can create a CA, but it's on nobody's list. |
 
 **Where it appears in Landscape:**
 - The web portal, the APIs and the client-to-server traffic all use TLS.
-- In your lab, Quickstart created a **self-signed** certificate. That's why the browser warned you, and why in Lab 04 you told each client to trust the server's certificate (`server.pem`).
-- In production, **who provides the trusted certificate depends on who runs Landscape**:
-  - **Landscape SaaS:** Canonical. It runs at `landscape.canonical.com` with a publicly trusted certificate, so the customer does nothing.
-  - **Azure Marketplace offering** (Canonical operates Landscape in the customer's own Azure subscription): Canonical obtains the certificate automatically; the customer doesn't provide one.
-  - **Managed Landscape** in general: the docs don't specify. Confirm with the product team.
-  - **Self-hosted:** the customer's own IT team gets a certificate and installs it on the Landscape server, either from their company's own CA or for free from **Let's Encrypt**. Landscape never issues a trusted certificate itself, but the install tooling can fetch one automatically (Certbot in the Quickstart guide; the `lego` charm in Juju deployments). Let's Encrypt only issues certificates to servers it can check over the Internet, so an **airgapped** or internal-only server normally uses the company's own CA.
+- In Lab 04, copying `server.pem` onto each client added your lab server's self-signed certificate to that client's trust list.
+- In production, someone installs a trusted certificate so there's no warning. Who does it depends on how Landscape is run:
 
-  Either way, once a trusted certificate is installed, browsers show no warning.
+| How Landscape is run | Who provides the trusted certificate |
+|---|---|
+| Landscape SaaS | Canonical |
+| Azure Marketplace offering (Canonical operates it in the customer's Azure subscription) | Canonical, automatically |
+| Managed Landscape | Not specified in the docs: confirm with the product team |
+| Self-hosted | The customer's IT team, from their company's CA or Let's Encrypt. Airgapped servers normally use the company's CA, because Let's Encrypt must be able to reach the server over the Internet. |
 
 🎤 *"Don't worry about that warning. My lab server issued its own certificate, so your browser has no trusted authority vouching for it, but the connection is still encrypted. In production, you'd install a certificate your browsers already trust, either from your company's own certificate authority or from a free public one like Let's Encrypt, and the warning goes away."*
 
@@ -133,7 +120,7 @@ The pass is a JSON Web Token (JWT), signed with HMAC SHA-256 using the token-sig
 
 | Secret | What it protects | Self-hosted: who holds it? |
 |---|---|---|
-| TLS certificate, and the server's private key that goes with it | The certificate proves the server's identity and enables encrypted connections; the private key proves the certificate really belongs to that server | The customer's IT team gets the certificate and installs it, with its private key, on the server; the private key never leaves the server |
+| TLS certificate and its private key | Proves the server is genuine; encrypts connections | The customer's IT team installs both on the server; the private key never leaves it |
 | Repository-signing GPG key | Only approved, untampered software gets installed | The customer creates and stores it |
 | Token-signing secret (the login "ink") | Nobody can fake a login pass | Generated at install, kept in the customer's server configuration |
 | Encryption-at-rest keys (optional) | Stored data, if a disk or backup is stolen | The customer, if they enable it |
