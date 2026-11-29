@@ -66,7 +66,13 @@ A **TLS certificate** is a server's **digital ID card**. It contains the server'
 
 **Analogy:** a passport. It's trusted because a government issued it, not because the person says who they are.
 
-A **self-signed certificate** is an ID card you printed yourself. It still encrypts the traffic, but nobody trusted vouches for it, so browsers show a warning. That's exactly what you saw in Lab 03.
+**The certificate's private key.** A certificate always comes with a **key pair** (section 3):
+- The **public key** is printed inside the certificate, which anyone can see and copy.
+- The matching **private key** stays secret on the server. On every connection, the server uses it to prove that the certificate really belongs to it.
+
+The private key doesn't create a CA-issued certificate: the **CA signs the certificate with the CA's own key**. It's the server's proof of ownership. Think of a passport: anyone can photocopy it, but only you have the face that matches the photo. If the private key leaked, an attacker could impersonate the server, so it must be protected like a password.
+
+A **self-signed certificate** is an ID card you printed yourself: it's signed with the server's **own** private key instead of a CA's. It still encrypts the traffic, but nobody trusted vouches for it, so browsers show a warning. That's exactly what you saw in Lab 03.
 
 **Why is a CA trusted? Couldn't a hacker create their own?**
 Anyone can create a CA, hackers included. Trust doesn't come from *being* a CA. It comes from being on each device's **trust list**:
@@ -127,7 +133,7 @@ The pass is a JSON Web Token (JWT), signed with HMAC SHA-256 using the token-sig
 
 | Secret | What it protects | Self-hosted: who holds it? |
 |---|---|---|
-| TLS certificate (and its private key) | Encrypted connections; proves the server's identity | The customer's IT team gets it and installs it on the server |
+| TLS certificate, and the server's private key that goes with it | The certificate proves the server's identity and enables encrypted connections; the private key proves the certificate really belongs to that server | The customer's IT team gets the certificate and installs it, with its private key, on the server; the private key never leaves the server |
 | Repository-signing GPG key | Only approved, untampered software gets installed | The customer creates and stores it |
 | Token-signing secret (the login "ink") | Nobody can fake a login pass | Generated at install, kept in the customer's server configuration |
 | Encryption-at-rest keys (optional) | Stored data, if a disk or backup is stolen | The customer, if they enable it |
