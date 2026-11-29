@@ -52,6 +52,7 @@ A **key** is a secret value used to lock (encrypt) or prove something (sign). Th
 It never works the other way round: a "signature" made with the public key proves nothing, because everyone has that key.
 
 **Where Landscape fits:** repository mirroring (section 5) uses the **first row, signing**. Landscape signs your published software with your private key, and each machine checks it with your public key before installing. The packages themselves are **not encrypted**: the goal is to prove they're genuine and unaltered, not to hide them.
+If a package were to be altered in transit, the signature would become invalid, because a digital signature is a static cryptographic value generated at the exact moment of signing -- modifying the package breaks the link between the data and that signature. This would make verification fail.
 
 **The signing analogy in full:** a king's wax seal. Only the king has the seal (the private key), but everyone in the kingdom knows what its mark looks like (the public key). If a letter carries an intact mark, people know it came from the king and that nobody **altered** it on the way. Note that a signature doesn't stop anyone **reading** the letter: keeping it secret is encryption's job.
 
