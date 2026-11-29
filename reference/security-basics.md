@@ -101,7 +101,7 @@ When Landscape publishes a repository of software packages, it **signs** it with
 
 🎤 *"Every package your machines install is checked against your signature. Nothing gets in that you didn't sign."*
 
-## 6. The login "hand stamp" and its secret ink
+## 6. The login "hand stamp" and its secret ink -- JWT
 
 **What it is:** when you log in to Landscape, it doesn't ask for your password again on every click. Instead, it gives your browser a digital pass that proves you've already logged in. Engineers call this pass a **token**.
 
