@@ -81,7 +81,7 @@ You've done this yourself: in Lab 04, copying `server.pem` onto each client told
 **Where it appears in Landscape:**
 - The web portal, the APIs and the client-to-server traffic all use TLS.
 - In your lab, Quickstart created a **self-signed** certificate. That's why the browser warned you, and why in Lab 04 you told each client to trust the server's certificate (`server.pem`).
-- In production, the customer installs a certificate from **their own CA** or **Let's Encrypt**, so there's no warning. **The customer's admins supply it.**
+- In production, Landscape doesn't provide a trusted certificate. **The customer's own IT team gets one and installs it on the Landscape server**: either from their company's own CA, or for free from **Let's Encrypt**. Browsers then trust it, so there's no warning. Let's Encrypt only issues certificates to servers it can check over the Internet, so an **airgapped** or internal-only Landscape server normally uses the company's own CA.
 
 🎤 *"Don't worry about that warning. My lab server issued its own certificate, so your browser has no trusted authority vouching for it, but the connection is still encrypted. In production, you'd install a certificate your browsers already trust, either from your company's own certificate authority or from a free public one like Let's Encrypt, and the warning goes away."*
 
@@ -119,7 +119,7 @@ The pass is a JSON Web Token (JWT), signed with HMAC SHA-256 using the `secret-t
 
 | Secret | What it protects | Self-hosted: who holds it? |
 |---|---|---|
-| TLS certificate (and its private key) | Encrypted connections; proves the server's identity | The customer's admins supply it |
+| TLS certificate (and its private key) | Encrypted connections; proves the server's identity | The customer's IT team gets it and installs it on the server |
 | Repository-signing GPG key | Only approved, untampered software gets installed | The customer creates and stores it |
 | Token-signing secret (the login "ink") | Nobody can fake a login pass | Generated at install, kept in the customer's server configuration |
 | Encryption-at-rest keys (optional) | Stored data, if a disk or backup is stolen | The customer, if they enable it |

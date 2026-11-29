@@ -1024,7 +1024,7 @@ About 625 GB (docs estimate, April 2026); production guidance is 2 TB or more fo
 <details>
 <summary>16. A sovereignty customer asks: "With self-hosted Landscape, which keys and secrets protect our environment, and who holds them?" Answer in plain language. <em>(L11-13)</em></summary>
 
-The **TLS certificate** (the server's ID card, which also encrypts connections) is supplied by their admins. The **repository-signing key** (the tamper-evident seal on approved software) is created and kept by them. The **token-signing secret** (which stops anyone forging a login session) is generated at install and stays in their server's configuration. **Encryption at rest** is their choice, with keys they own; Landscape doesn't enable it by default on self-hosted. Everything is encrypted in transit with TLS. (For comparison, Landscape SaaS encrypts stored data with AES-128, managed by Canonical.)
+The **TLS certificate** (the server's ID card, which also encrypts connections) is obtained and installed by their own IT team. The **repository-signing key** (the tamper-evident seal on approved software) is created and kept by them. The **token-signing secret** (which stops anyone forging a login session) is generated at install and stays in their server's configuration. **Encryption at rest** is their choice, with keys they own; Landscape doesn't enable it by default on self-hosted. Everything is encrypted in transit with TLS. (For comparison, Landscape SaaS encrypts stored data with AES-128, managed by Canonical.)
 </details>
 
 ## 📚 Read more
