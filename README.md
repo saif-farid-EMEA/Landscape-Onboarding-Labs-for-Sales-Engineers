@@ -18,7 +18,7 @@ By the end of the course, you will be able to:
 | **PO6** | Sell | Run discovery, deliver a tailored 20-minute demo, recover from demo failures and handle common objections accurately. |
 | **PO7** | Self-sufficiency | Find answers in the official documentation, troubleshoot common problems and keep a demo environment healthy. |
 
-Every lab starts with its own **learning objectives** (e.g. `L06-2`). Each objective names the outcome it supports and how it's checked: a ✅ checkpoint, an exercise, or a tagged *Check yourself* question. The full mapping is in [`reference/learning-objectives.md`](reference/learning-objectives.md).
+Every lab starts with its own **learning objectives** (e.g. `L06-2`). Each objective names the outcome it supports and how it's checked: a ✅ checkpoint, an exercise, or a *Check yourself* question. The full mapping is in [`reference/learning-objectives.md`](reference/learning-objectives.md).
 
 > [!IMPORTANT]
 > **How these labs are designed**
