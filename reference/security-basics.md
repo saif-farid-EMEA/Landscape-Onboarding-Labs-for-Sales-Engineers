@@ -3,7 +3,7 @@
 Security and sovereignty conversations use a handful of words that nobody explains to new joiners. This page explains them in plain language, using everyday analogies, and says exactly how Landscape uses each one. Read it before [Lab 11](../labs/11-sovereign-airgapped-and-repos.md). You first meet certificates in [Lab 03](../labs/03-build-your-demo-server.md#step-8-create-the-first-administrator-web-browser).
 
 > [!TIP]
-> You don't need to understand the mathematics. You need to know **what each thing protects**, **who holds it** and **what to say about it**. For deep questions from a customer's cryptography team, send them the official docs: [*Cryptographic technology in Landscape*](https://ubuntu.com/landscape/docs/explanation/security/cryptographic-technology/) and *Data handling*.
+> You don't need to understand the mathematics. You need to know **what each thing protects**, **who holds it** and **what to say about it**. For deep questions from a customer's cryptography team, send them the official docs: [*Cryptographic technology in Landscape*](https://ubuntu.com/landscape/docs/explanation/security/cryptographic-technology/) and [*Data handling*](https://ubuntu.com/landscape/docs/explanation/security/data-handling/).
 
 ---
 
