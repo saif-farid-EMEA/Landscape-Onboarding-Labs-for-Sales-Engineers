@@ -81,7 +81,13 @@ You've done this yourself: in Lab 04, copying `server.pem` onto each client told
 **Where it appears in Landscape:**
 - The web portal, the APIs and the client-to-server traffic all use TLS.
 - In your lab, Quickstart created a **self-signed** certificate. That's why the browser warned you, and why in Lab 04 you told each client to trust the server's certificate (`server.pem`).
-- In production, Landscape doesn't provide a trusted certificate. **The customer's own IT team gets one and installs it on the Landscape server**: either from their company's own CA, or for free from **Let's Encrypt**. Browsers then trust it, so there's no warning. Let's Encrypt only issues certificates to servers it can check over the Internet, so an **airgapped** or internal-only Landscape server normally uses the company's own CA.
+- In production, **who provides the trusted certificate depends on who runs Landscape**:
+  - **Landscape SaaS:** Canonical. It runs at `landscape.canonical.com` with a publicly trusted certificate, so the customer does nothing.
+  - **Azure Marketplace offering** (Canonical operates Landscape in the customer's own Azure subscription): Canonical obtains the certificate automatically; the customer doesn't provide one.
+  - **Managed Landscape** in general: the docs don't specify. Confirm with the product team.
+  - **Self-hosted:** the customer's own IT team gets a certificate and installs it on the Landscape server, either from their company's own CA or for free from **Let's Encrypt**. Landscape never issues a trusted certificate itself, but the install tooling can fetch one automatically (Certbot in the Quickstart guide; the `lego` charm in Juju deployments). Let's Encrypt only issues certificates to servers it can check over the Internet, so an **airgapped** or internal-only server normally uses the company's own CA.
+
+  Either way, once a trusted certificate is installed, browsers show no warning.
 
 🎤 *"Don't worry about that warning. My lab server issued its own certificate, so your browser has no trusted authority vouching for it, but the connection is still encrypted. In production, you'd install a certificate your browsers already trust, either from your company's own certificate authority or from a free public one like Let's Encrypt, and the warning goes away."*
 
