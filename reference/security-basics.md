@@ -70,6 +70,8 @@ If a package were to be altered in transit, the signature would become invalid, 
 | is refused if you printed it at home. | is not trusted if it's **self-signed** (the server signed it itself), so browsers show a warning. That's what you saw in Lab 03. |
 | is only accepted from countries on border control's list. | is only trusted if its CA is on the device's **trust list**: public CAs come built in, and a company can add its own CA to its own devices. A hacker can create a CA, but it's on nobody's list. |
 
+**Why is a private key needed if the CA already vouches for the certificate?** The CA confirms the certificate is genuine, but the certificate itself is public: every server hands it to every visitor, so anyone can copy it. On each connection, the server must also prove it holds the matching private key, which a copycat can't do. **CA = the ID is genuine; private key = the one showing it is its real owner.**
+
 **Where it appears in Landscape:**
 - The web portal, the APIs and the client-to-server traffic all use TLS.
 - In Lab 04, copying `server.pem` onto each client added your lab server's self-signed certificate to that client's trust list.
