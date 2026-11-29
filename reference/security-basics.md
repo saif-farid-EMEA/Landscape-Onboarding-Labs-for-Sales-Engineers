@@ -177,7 +177,7 @@ On Landscape SaaS, yes: Canonical encrypts it with AES-128. On self-hosted, it's
 
 ## 📚 Read more
 
-- Official docs → *Cryptographic technology in Landscape* (TLS, JWTs, password hashing, GPG, recommended settings)
-- Official docs → *Data handling* (in transit and at rest, SaaS vs. self-hosted)
+- Official docs → [*Cryptographic technology in Landscape*](https://ubuntu.com/landscape/docs/explanation/security/cryptographic-technology/) (TLS, JWTs, password hashing, GPG, recommended settings)
+- Official docs → [*Data handling*](https://ubuntu.com/landscape/docs/explanation/security/data-handling/) (in transit and at rest, SaaS vs. self-hosted)
 - Official docs → *Explanation > GPG keys* and *How to harden your Landscape deployment → Secure your GPG keys*
 - Let's Encrypt (free, trusted certificates): <https://letsencrypt.org/how-it-works/>
