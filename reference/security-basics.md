@@ -16,7 +16,7 @@ Security and sovereignty conversations use a handful of words that nobody explai
 | **In transit** | Data is encrypted while it travels over a network. | A sealed envelope in the post: the postal workers move it, but they can't read it. |
 | **At rest** | Data is encrypted while it's stored, on a disk or in a database. | A locked filing cabinet: someone who steals the cabinet still can't read the files without the key. |
 
-**How Landscape handles it** (from the docs' *Data handling* page):
+**How Landscape handles it** (from the docs' [*Data handling*](https://ubuntu.com/landscape/docs/explanation/security/data-handling/) page):
 
 | | Landscape SaaS | Self-hosted Landscape |
 |---|---|---|
