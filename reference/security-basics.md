@@ -85,15 +85,24 @@ When Landscape publishes a repository of software packages, it **signs** it with
 
 🎤 *"Every package your machines install is checked against your signature. Nothing gets in that you didn't sign."*
 
-## 6. Landscape's token-signing secret (JWT secret)
+## 6. Your login pass, and the secret that protects it
 
-When you log in to Landscape, it gives your browser a **token**: a small digital pass (technically a **JWT**, "JSON Web Token") that says "this is Alice, and she has logged in". The browser shows the pass with every request, so you don't have to type your password each time. Tokens **expire after 24 hours** and can be invalidated earlier.
+**In one sentence:** after you log in, Landscape gives your browser a digital pass, and a secret kept on the server makes those passes impossible to forge.
 
-To stop anyone from forging a pass, Landscape **signs** each token with a **secret** that only the server knows: the token-signing secret (the `secret-token` setting). It's a shared secret, not a key pair, so it must never leave the server.
+**How it works, step by step:**
 
-**Analogy:** a festival wristband with a special hologram. Anyone can see the wristband, but only the organizers can produce the hologram, so fakes are spotted immediately.
+1. **You log in once** with your email and password (or your company's single sign-on).
+2. **Landscape gives your browser a pass.** It says, in effect, *"this is Alice, and she logged in at 09:00"*. Your browser shows the pass with every click, so you don't have to retype your password. Technically, the pass is called a **token** (a **JWT**, or "JSON Web Token"). The pass is valid for **24 hours**, and admins can cancel passes earlier.
+3. **Landscape stamps every pass it issues,** using a secret that only the server knows: the **token-signing secret**.
+4. **Every time the pass comes back, Landscape checks the stamp.** If someone edits a pass (say, changes "Alice" to "admin") or makes one from scratch, they can't produce a valid stamp without the secret, so Landscape rejects it.
 
-**Where it appears in Landscape:** on self-hosted Landscape, a long random secret (172 characters) is generated at installation and stored in the server's configuration file, on the customer's own infrastructure. If a customer changes it, the docs recommend at least 64 characters.
+**Why one secret here, when section 3 used a key pair?** A key pair is for when **someone else** must check your signature: you keep the private key and give everyone the public key. Here, the **same server** both stamps and checks the passes. Nobody else ever needs to verify them, so a single secret is enough. It also means that anyone who got hold of that secret could make valid passes for **any** user. That's why it must never leave the server.
+
+**Analogy:** a festival where the organizers stamp each wristband with a hologram that only their own machine can make, and their own staff check it at every gate. Fake wristbands are rejected at once. But a **stolen** real wristband still gets you in, which is why passes expire after 24 hours and can be cancelled.
+
+**Where it lives:** on self-hosted Landscape, the secret is a long random value (172 characters) that's generated automatically during installation and stored in Landscape's configuration file on the server, on the **customer's own infrastructure**. Nobody at Canonical holds it. If the customer replaces it, the docs recommend at least 64 characters. Every pass stamped with the old secret then stops working, so everyone logs in again.
+
+🎤 *"Login sessions are protected by a secret that's generated on your own server at installation and never leaves it."*
 
 ---
 
@@ -137,7 +146,7 @@ No, not usefully. The roles only work one way: the private key signs and the pub
 <details>
 <summary>5. What would an attacker be able to do with Landscape's token-signing secret?</summary>
 
-Forge valid login tokens, pretending to be any user. That's why it stays on the server and must be protected.
+Make valid login passes (tokens) for any user, including admins, without knowing anyone's password. That's why it stays on the server and must be protected.
 </details>
 
 <details>
