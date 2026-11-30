@@ -53,7 +53,7 @@ This lab is deliberately the most thorough in the course. By the end you will ha
 > [!IMPORTANT]
 > **Before you start: four security building blocks.** This lab talks about who holds which keys. If any of these terms are new to you, read [Security basics](../reference/security-basics.md) first (15 minutes):
 > - **Encryption in transit / at rest:** a sealed envelope in the post vs. a locked filing cabinet.
-> - **TLS certificate:** a server's digital ID card, vouched for by a trusted authority; it also encrypts the connection.
+> - **TLS certificate:** a server's digital ID card, vouched for by a trusted authority; the TLS protocol also encrypts the connection.
 > - **Repository-signing key:** a tamper-evident seal on software; machines refuse packages without your signature.
 > - **Token-signing secret:** the club's secret ink for its hand stamps; it stops anyone from faking a login pass.
 > - **AES-128:** the industry-standard encryption Landscape SaaS uses for stored data.
